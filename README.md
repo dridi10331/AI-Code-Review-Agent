@@ -1,6 +1,6 @@
 # AI Code Review Agent 🤖
 
-> **Advanced multi-model code review system with semantic caching, GitHub integration, and production-ready architecture**
+> **Multi-model code review with semantic caching and GitHub webhooks. Portfolio project, not deployed in production.**
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
@@ -19,7 +19,7 @@ An intelligent code review tool that orchestrates multiple LLMs to analyze code 
 - **Circuit Breaker**: Automatic fallback on model failures
 
 ### 🚀 Performance & Scalability
-- **Semantic Caching**: 70% cost reduction via embedding-based similarity matching
+- **Semantic Caching**: reuses a previous review when the code is similar enough (embedding similarity)
 - **Rate Limiting**: Per-user request throttling with Redis
 - **Async Architecture**: FastAPI with full async/await support
 - **Batch Processing**: Review multiple files in parallel
@@ -38,7 +38,6 @@ An intelligent code review tool that orchestrates multiple LLMs to analyze code 
 ### 🆓 Free Option Available
 - **Ollama Integration**: Run completely free with local models
 - **No API Keys Required**: Perfect for learning and development
-- **Production Ready**: Same features as paid APIs
 
 ## 🏗️ Architecture
 
@@ -65,7 +64,7 @@ An intelligent code review tool that orchestrates multiple LLMs to analyze code 
 │  ┌──────────────────────────────┐  │
 │  │   Semantic Cache (Redis)     │  │
 │  │   - Embedding similarity     │  │
-│  │   - 70% cost reduction       │  │
+│  │   - Reuses similar reviews   │  │
 │  └──────────────────────────────┘  │
 └─────────────────────────────────────┘
        │                    │
@@ -276,52 +275,6 @@ docker compose down
 └── README.md
 ```
 
-## 🎯 7-Day Development Plan
-
-This project follows a structured 7-day commit strategy for maximum GitHub impact:
-
-### Day 1: Foundation (4-5 commits)
-- `feat: initialize FastAPI project with async setup`
-- `feat: add core configuration and logging`
-- `feat: integrate Claude/Ollama API client`
-- `feat: add Pydantic models for review request/response`
-
-### Day 2: Multi-Model System (3-4 commits)
-- `feat: implement multi-model ensemble orchestration`
-- `feat: add OpenAI/Ollama fallback with circuit breaker`
-- `feat: create code analysis prompt templates`
-- `feat: implement consensus scoring algorithm`
-
-### Day 3: Caching Layer (3-4 commits)
-- `feat: implement semantic caching with embeddings`
-- `feat: add Redis cache management`
-- `feat: implement rate limiting per user`
-- `feat: add cache similarity matching`
-
-### Day 4: GitHub Integration (3-4 commits)
-- `feat: build GitHub webhook receiver`
-- `feat: add webhook signature verification`
-- `feat: implement code diff parsing`
-- `feat: add GitHub API client for PR files`
-
-### Day 5: Persistence & Reports (3-4 commits)
-- `feat: add PostgreSQL review history storage`
-- `feat: implement HTML report generation`
-- `feat: create REST API endpoints for history`
-- `feat: add batch review processing`
-
-### Day 6: Dashboard & Monitoring (2-3 commits)
-- `feat: create Streamlit dashboard`
-- `feat: add OpenTelemetry tracing`
-- `feat: implement detailed logging`
-
-### Day 7: Documentation & CI/CD (2-3 commits)
-- `docs: add comprehensive API documentation`
-- `feat: add GitHub Actions CI/CD pipeline`
-- `docs: add deployment guide and examples`
-
-**Total: 20-25 commits | 2000-3000 LOC**
-
 ## 🧪 Development
 
 ### Run Locally
@@ -362,17 +315,6 @@ mypy backend/
 4. **Rate Limiting**: Adjust limits based on your usage patterns
 5. **Database Indexing**: Indexes already configured for common queries
 
-## 🤝 Contributing
-
-This is a portfolio project demonstrating:
-- ✅ Advanced prompt engineering & LLM orchestration
-- ✅ Multi-model system design with fallbacks
-- ✅ Semantic caching & embeddings
-- ✅ Production-ready API architecture
-- ✅ Async Python & FastAPI best practices
-- ✅ Docker containerization
-- ✅ CI/CD pipeline setup
-
 ## 📝 License
 
 MIT License - See LICENSE file for details
@@ -384,6 +326,3 @@ MIT License - See LICENSE file for details
 - Ollama for free local model support
 - Streamlit for rapid dashboard development
 
----
-
-**Built with ❤️ for the developer community**

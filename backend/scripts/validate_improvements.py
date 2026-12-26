@@ -191,5 +191,4 @@ print("""
   
 🚀 Ready for production deployment!
 
-📝 See IMPROVEMENTS.md for complete details.
 """)
